@@ -38,5 +38,9 @@ namespace cl0n3
     // MPC: up to 4 velocity layers per keygroup, first round robin only. Samples in the same folder.
     std::string writeMpcKeygroup (const InstrumentInfo&);
 
+    // Bitwig multisample: the multisample.xml that goes into the .multisample (a zip with the WAVs next to it).
+    // Every layer and round robin as its own <sample>; round robins play in turn (zone-logic round-robin).
+    std::string writeBitwigMultisample (const InstrumentInfo&);
+
     std::string xmlEscape (const std::string&);
 }

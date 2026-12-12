@@ -46,6 +46,7 @@ to record it again.
 | Decent Sampler | `<name>.dspreset` with attack, release, tone and reverb knobs, same `Samples/`. |
 | MPC keygroup | `MPC/<name>/<name>.xpm` with its samples, up to 4 velocity layers, first round robin. |
 | Digitakt | `Digitakt/<name>/`: one 48 kHz 16-bit mono sample per note (loudest layer), for Elektron Transfer. |
+| Bitwig | `Bitwig/<name>.multisample`: every layer and round robin with its loop, in one file. Drag it onto a track in Bitwig Studio. |
 
 Every WAV carries its root note (and loop) in the file, so other samplers map it by themselves too.
 The raw recordings stay in `CL0N3 takes/` next to the instrument.

@@ -189,6 +189,16 @@ int main()
         CHECK (! contains (xpm, "_rr2"));
         CHECK (contains (xpm, "<RootNote>49</RootNote>"));
         CHECK (contains (xpm, "<VelEnd>64</VelEnd>"));
+
+        auto bw = in;
+        bw.sampleFolder = {};
+        const auto ms = writeBitwigMultisample (bw);
+        CHECK (contains (ms, "<multisample name=\"Juno &amp; Friends &lt;Pad&gt;\">"));
+        CHECK (contains (ms, "<sample file=\"JunoPad_C2_v64_rr1.wav\" sample-start=\"0.000\" sample-stop=\"48000.000\" zone-logic=\"round-robin\">"));
+        CHECK (contains (ms, "<key low=\"0\" low-fade=\"0\" root=\"48\" high=\"53\""));
+        CHECK (contains (ms, "<velocity low=\"1\" low-fade=\"0\" high=\"64\""));
+        CHECK (contains (ms, "<loop mode=\"loop\" start=\"10000.000\" stop=\"30001.000\"/>"));
+        CHECK (! contains (ms, "Samples/"));
     }
 
     if (failures == 0) std::printf ("All CL0N3 core tests passed.\n");

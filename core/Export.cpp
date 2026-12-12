@@ -224,4 +224,35 @@ namespace cl0n3
         o << "    </Instruments>\n  </Program>\n</MPCVObject>\n";
         return o.str();
     }
+
+    // ------------------------------------------------------------------------------------------------
+    std::string writeBitwigMultisample (const InstrumentInfo& in)
+    {
+        const int rrs = rrCount (in);
+        std::ostringstream o;
+        o << "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n";
+        o << "<multisample name=\"" << xmlEscape (in.name) << "\">\n";
+        o << "    <generator>CL0N3 by SWTD AUDIO</generator>\n";
+        o << "    <category></category>\n";
+        o << "    <creator></creator>\n";
+        o << "    <description>" << xmlEscape (in.synth.empty() ? std::string ("Sampled with CL0N3")
+                                                             : "Sampled from " + in.synth + (in.patch.empty() ? "" : " / " + in.patch) + " with CL0N3")
+          << "</description>\n";
+        o << "    <keywords></keywords>\n";
+        for (auto& s : in.samples)
+        {
+            o << "    <sample file=\"" << xmlEscape (s.file) << "\" sample-start=\"0.000\"";
+            if (s.length > 0) o << " sample-stop=\"" << s.length << ".000\"";
+            if (rrs > 1) o << " zone-logic=\"round-robin\"";
+            o << ">\n";
+            o << "        <key low=\"" << s.lo << "\" low-fade=\"0\" root=\"" << s.root << "\" high=\"" << s.hi
+              << "\" high-fade=\"0\" track=\"1.0000\"/>\n";
+            o << "        <velocity low=\"" << s.loVel << "\" low-fade=\"0\" high=\"" << s.hiVel << "\" high-fade=\"0\"/>\n";
+            if (s.loopEnd > s.loopStart && s.loopStart >= 0)
+                o << "        <loop mode=\"loop\" start=\"" << s.loopStart << ".000\" stop=\"" << (s.loopEnd + 1) << ".000\"/>\n";
+            o << "    </sample>\n";
+        }
+        o << "</multisample>\n";
+        return o.str();
+    }
 }

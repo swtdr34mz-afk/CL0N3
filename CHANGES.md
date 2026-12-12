@@ -1,5 +1,8 @@
 # CL0N3 changes
 
+## Unreleased
+- New format: Bitwig multisample - every layer and round robin with its loop in one .multisample file, ready to drag onto a track in Bitwig Studio [minor]
+
 ## 1.0.0
 - Plays every note of your synth in up to 8 velocity layers and 4 round robins, records it and cuts it by itself: latency gone, tail ends in the noise, fade-out.
 - Seamless sustain loops with crossfade, so held notes last as long as you like.

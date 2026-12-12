@@ -629,6 +629,31 @@ namespace cl0n3
             if (n > 0) made.add ("Digitakt");
         }
 
+        const auto bwFile = dir.getChildFile ("Bitwig").getChildFile (stem + ".multisample");
+        if (s.bitwig)
+        {
+            // Bitwig: one zip, multisample.xml and the WAVs side by side (the samples as written above)
+            bwFile.getParentDirectory().createDirectory();
+            auto bwInfo = info;
+            bwInfo.sampleFolder = {};
+            const std::string xml = writeBitwigMultisample (bwInfo);
+            juce::ZipFile::Builder zip;
+            zip.addEntry (new juce::MemoryInputStream (xml.data(), xml.size(), true), 9, "multisample.xml", juce::Time::getCurrentTime());
+            std::set<std::string> added;
+            for (auto& ref : bwInfo.samples)
+                if (added.insert (ref.file).second)
+                    zip.addFile (samplesDir.getChildFile (juce::String (ref.file)), 0, juce::String (ref.file));
+            const auto tmp = bwFile.getSiblingFile (bwFile.getFileName() + ".part");
+            bool ok = false;
+            {
+                juce::FileOutputStream out (tmp);
+                ok = out.openedOk() && out.setPosition (0) && out.truncate().wasOk() && zip.writeToStream (out, nullptr);
+            }
+            if (ok && tmp.moveFileTo (bwFile)) made.add ("Bitwig");
+            else { tmp.deleteFile(); setMessage ("Could not write " + bwFile.getFileName() + ". Is the disk full?"); return; }
+        }
+        else bwFile.deleteFile();
+
         {
             const juce::ScopedLock sl (lock);
             builtFolder = dir;
