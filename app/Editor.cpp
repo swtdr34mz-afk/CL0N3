@@ -324,7 +324,7 @@ namespace cl0n3
 
         void paint (juce::Graphics& g) override
         {
-            g.fillAll (col::background);
+            swtd::drawBackground (g, getLocalBounds().toFloat());
 
             // Header
             g.setColour (col::chrome);
@@ -336,7 +336,7 @@ namespace cl0n3
             g.drawText ("SWTD AUDIO", 22, 13, 200, 14, juce::Justification::centredLeft);
             g.setColour (col::text);
             g.setFont (bold (29.0f).withExtraKerningFactor (0.06f));
-            g.drawText ("CL0N3", 20, 28, 120, 32, juce::Justification::centredLeft);
+            swtd::drawName (g, "CL0N3", juce::Rectangle<int> (20, 28, 120, 32));
             g.setColour (col::textMuted);
             g.setFont (text (14.5f));
             g.drawText ("your hardware as a sample instrument", 124, 36, 300, 22, juce::Justification::centredLeft);
@@ -877,7 +877,7 @@ namespace cl0n3
         setLookAndFeel (nullptr);
     }
 
-    void Editor::paint (juce::Graphics& g) { g.fillAll (swtd::colours::background); }
+    void Editor::paint (juce::Graphics& g) { swtd::drawBackground (g, getLocalBounds().toFloat()); }
 
     void Editor::resized()
     {
