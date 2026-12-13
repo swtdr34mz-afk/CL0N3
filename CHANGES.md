@@ -1,9 +1,11 @@
 # CL0N3 changes
 
 ## Unreleased
+
+## 1.2.0
 <!-- no-announce -->
 
-- **New look:** dark glass panels with glowing edges and lit dot-matrix headings, the same style as the other SWTD AUDIO tools. [minor]
+- **New look:** dark glass panels with glowing edges and lit dot-matrix headings, the same style as the other SWTD AUDIO tools.
 
 ## 1.1.0
 - New format: Bitwig multisample - every layer and round robin with its loop in one .multisample file, ready to drag onto a track in Bitwig Studio
