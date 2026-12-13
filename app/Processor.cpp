@@ -179,6 +179,7 @@ namespace cl0n3
         s.digitakt = flag ("digitakt", false);
         s.digitaktMono = flag ("digitaktMono", true);
         s.kmp = flag ("kmp", false);
+        s.bitwig = flag ("bitwig", false);
         return s;
     }
 

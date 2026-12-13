@@ -62,6 +62,9 @@ namespace cl0n3
     // writes it. Returns the bytes of the file.
     std::string writeKsf (const KsfSample&);
     std::string writeKmp (const std::string& name, int number, const std::vector<KmpZone>&);
+    // Bitwig multisample: the multisample.xml that goes into the .multisample (a zip with the WAVs next to it).
+    // Every layer and round robin as its own <sample>; round robins play in turn (zone-logic round-robin).
+    std::string writeBitwigMultisample (const InstrumentInfo&);
 
     std::string xmlEscape (const std::string&);
 }

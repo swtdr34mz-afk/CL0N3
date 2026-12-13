@@ -22,7 +22,7 @@ namespace cl0n3
         bool stereo = true, loop = true;
         Normalize normalize = Normalize::keepDynamics;
         double tailDb = -60.0;
-        bool sfz = true, decent = true, mpc = false, digitakt = false, digitaktMono = true, kmp = false;
+        bool sfz = true, decent = true, mpc = false, digitakt = false, digitaktMono = true, kmp = false, bitwig = false;
 
         juce::String instrumentName() const;
         juce::File sessionFolder() const;   // <folder>/<instrument name>
