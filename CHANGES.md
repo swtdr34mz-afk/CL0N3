@@ -1,7 +1,9 @@
 # CL0N3 changes
 
 ## Unreleased
-- New format: Korg KMP/KSF (Kronos, Nautilus, Triton, M3): one mono 16-bit sample per note with its loop, and the keyboard map, in the folder layout the Kronos saves itself. [minor]
+
+## 1.3.0
+- New format: Korg KMP/KSF (Kronos, Nautilus, Triton, M3): one mono 16-bit sample per note with its loop, and the keyboard map, in the folder layout the Kronos saves itself.
 
 ## 1.2.0
 <!-- no-announce -->
