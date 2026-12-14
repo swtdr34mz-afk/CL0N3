@@ -46,6 +46,7 @@ to record it again.
 | Decent Sampler | `<name>.dspreset` with attack, release, tone and reverb knobs, same `Samples/`. |
 | MPC keygroup | `MPC/<name>/<name>.xpm` with its samples, up to 4 velocity layers, first round robin. |
 | Digitakt | `Digitakt/<name>/`: one 48 kHz 16-bit mono sample per note (loudest layer), for Elektron Transfer. |
+| Korg KMP/KSF | `Korg KMP/<NAME000>.KMP` + `<NAME000>/MS000000.KSF …`: multisample for Kronos, Nautilus, Triton, M3. Mono 16-bit, one sample per note (loudest layer), with loop. Copy both to a USB stick and load the KMP in Disk mode. |
 | Bitwig | `Bitwig/<name>.multisample`: every layer and round robin with its loop, in one file. Drag it onto a track in Bitwig Studio. |
 
 Every WAV carries its root note (and loop) in the file, so other samplers map it by themselves too.
