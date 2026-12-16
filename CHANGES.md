@@ -1,6 +1,7 @@
 # CL0N3 changes
 
 ## Unreleased
+- New: a small Ko-fi button above TEST NOTE. <!-- no-announce -->
 
 ## 1.3.0
 - New format: Korg KMP/KSF (Kronos, Nautilus, Triton, M3): one mono 16-bit sample per note with its loop, and the keyboard map, in the folder layout the Kronos saves itself.
