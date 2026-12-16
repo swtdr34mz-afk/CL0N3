@@ -1,6 +1,8 @@
 # CL0N3 changes
 
 ## Unreleased
+
+## 1.3.1
 - New: a small Ko-fi button above TEST NOTE. <!-- no-announce -->
 
 ## 1.3.0
