@@ -1,4 +1,5 @@
 #include "Editor.h"
+#include "SwtdKofi.h"   /* (a copy of swtd-common's) */
 
 #if JucePlugin_Build_Standalone
  #include <juce_audio_utils/juce_audio_utils.h>
@@ -51,6 +52,7 @@ namespace cl0n3
             testBtn.onClick = [this] { proc.testNote(); message = "Test note: C3 for a moment. You should see the meter move."; };
             testBtn.setTooltip ("Plays C3 once, to check the MIDI and audio connection.");
             addAndMakeVisible (testBtn);
+            addAndMakeVisible (kofi);
 
             // ---- Source
             for (auto* ed : { &synthEd, &patchEd })
@@ -454,6 +456,7 @@ namespace cl0n3
             midiOut.setBounds (540, 32, 330, 30);
             channel.setBounds (884, 12, 116, 50);
             testBtn.setBounds (1014, 32, 170, 30);
+            kofi.setBounds (1184 - 22, 7, 22, 22);
 
             sourcePanel = { 16, 84, 372, 376 };
             samplingPanel = { 400, 84, 404, 376 };
@@ -799,6 +802,7 @@ namespace cl0n3
 
         juce::ComboBox midiOut, stepBox, normBox;
         Stepper channel, bankMsb, bankLsb, program, lowNote, highNote, layers, minVel, rr, hold, release, gap, tail;
+        swtd::KofiButton kofi;   /* above TEST NOTE, flush right, on the CHANNEL label's height */
         juce::TextButton testBtn { "Test note (C3)" }, rigBtn { "From BR41NROD" }, progBtn { "Program change" },
                          monitorBtn { "Monitor" }, stereoBtn { "Stereo" }, loopBtn { "Loop sustain" },
                          sfzBtn { "SFZ" }, dsBtn { "Decent Sampler" }, mpcBtn { "MPC keygroup" }, dtBtn { "Digitakt" }, kmpBtn { "Korg KMP/KSF" }, bwBtn { "Bitwig" },
