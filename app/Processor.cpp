@@ -396,6 +396,7 @@ namespace cl0n3
             if (size > 0) midi.addEvent (juce::MidiMessage ((int) (packed >> 16) & 0xff, (int) (packed >> 8) & 0xff, (int) packed & 0xff), 0);
         }
 
+        if (monoInput.load() && nIn >= 2) buffer.copyFrom (1, 0, buffer, 0, 0, n);
         if (! audioSeen.load() && nIn > 0 && buffer.getMagnitude (0, 0, n) > 1.0e-6f) audioSeen.store (true);
         recorder.process (buffer, nIn, n, midi);
 
@@ -423,6 +424,7 @@ namespace cl0n3
             {
                 params.replaceState (juce::ValueTree::fromXml (*xml));
                 uiScale = (double) params.state.getProperty ("uiScale", 0.0);
+                monoInput.store (flag ("inputMono", false));
                 if (! toHost() && text ("midiOutId").isNotEmpty())
                 {
                     for (auto& d : midiOutputs())

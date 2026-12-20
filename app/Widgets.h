@@ -88,12 +88,13 @@ namespace cl0n3::ui
     {
     public:
         void push (float peak, float noiseDb, bool noiseKnown);
+        void setNoSignal (bool b) { if (b != noSignal) { noSignal = b; repaint(); } }
         void paint (juce::Graphics&) override;
 
     private:
         float level = -120.0f, hold = -120.0f, noise = -120.0f;
         int holdTicks = 0;
-        bool noiseOk = false;
+        bool noiseOk = false, noSignal = false;
         static float toX (float db) { return juce::jlimit (0.0f, 1.0f, (db + 72.0f) / 72.0f); }
     };
 
