@@ -93,6 +93,9 @@ namespace cl0n3
             for (auto* s : { &bankMsb, &bankLsb, &program }) addAndMakeVisible (*s);
 
             addAndMakeVisible (meter);
+            inputBox.onChange = [this] { pickInput(); };
+            inputBox.setTextWhenNothingSelected ("Choose the input your synth is on");
+            addAndMakeVisible (inputBox);
             for (auto* b : { &monitorBtn, &stereoBtn, &loopBtn, &sfzBtn, &dsBtn, &mpcBtn, &dtBtn, &kmpBtn, &bwBtn })
             {
                 b->getProperties().set ("led", true);
@@ -365,14 +368,6 @@ namespace cl0n3
             drawLabel (g, "Synth", synthEd.getBounds().translated (0, -22).withHeight (20));
             drawLabel (g, "Patch", patchEd.getBounds().translated (0, -22).withHeight (20));
             drawLabel (g, "Input", inputLabel);
-            {
-                g.setFont (mono (12.5f));
-                g.setColour (col::textMuted);
-                juce::String s;
-                if (! proc.hasAudioInput()) { s = "no signal yet"; g.setColour (col::warn); }
-                else if (seenNoise && proc.rec().noiseDb() > -119.0f) s = "noise floor " + juce::String (proc.rec().noiseDb(), 1) + " dB";
-                g.drawText (s, inputLabel, juce::Justification::centredRight);
-            }
 
             // Sampling summary
             {
@@ -473,8 +468,9 @@ namespace cl0n3
                 bankMsb.setBounds (x, 288, 104, 50);
                 bankLsb.setBounds (x + 118, 288, 104, 50);
                 program.setBounds (x + 236, 288, 104, 50);
-                inputLabel = { x, 350, w, 18 };
-                meter.setBounds (x, 372, w, 30);
+                inputLabel = { x, 348, 56, 18 };
+                inputBox.setBounds (x + 60, 344, w - 60, 26);
+                meter.setBounds (x, 378, w, 30);
                 monitorBtn.setBounds (x, 414, 164, 30);
                 stereoBtn.setBounds (x + 176, 414, 164, 30);
             }
@@ -735,6 +731,76 @@ namespace cl0n3
             plannedCount = (int) plannedTakes (s.plan).size();
             missingCount = (int) proc.session().missingTakes (s).size();
             if ((proc.isStandalone() || ! proc.toHost()) && ! filmMode) refreshDevices();
+            refreshInputs();
+        }
+
+        // ---- Audio input: the app picks it here (device and channels), the plugin takes its track's input.
+        void refreshInputs()
+        {
+            meter.setNoSignal (! proc.hasAudioInput());
+            if (! proc.isStandalone())
+            {
+                if (inputBox.getNumItems() == 0)
+                {
+                    inputBox.addItem ("This track's input (set it in your DAW)", 1);
+                    inputBox.setSelectedId (1, juce::dontSendNotification);
+                    inputBox.setTooltip ("As a plugin, CL0N3 records what comes into its track. Set the track's input to the "
+                                         "interface input your synth is plugged into and turn monitoring on.");
+                }
+                return;
+            }
+           #if JucePlugin_Build_Standalone
+            auto* holder = juce::StandalonePluginHolder::getInstance();
+            if (holder == nullptr) return;
+            auto* dev = holder->deviceManager.getCurrentAudioDevice();
+            const auto names = dev != nullptr ? dev->getInputChannelNames() : juce::StringArray();
+            const auto active = dev != nullptr ? dev->getActiveInputChannels() : juce::BigInteger();
+            const auto sig = (dev != nullptr ? dev->getName() : juce::String()) + "|" + names.joinIntoString (",") + "|" + active.toString (2)
+                           + "|" + juce::String ((int) proc.flag ("inputMono", false));
+            if (sig == inputSig) return;
+            inputSig = sig;
+            inputBox.clear (juce::dontSendNotification);
+            if (dev == nullptr || names.isEmpty())
+            {
+                inputBox.addItem ("No audio input - open the audio settings", 999);
+                inputBox.setSelectedId (999, juce::dontSendNotification);
+                return;
+            }
+            inputBox.addSectionHeading (dev->getName());
+            for (int i = 0; i + 1 < names.size(); i += 2)
+                inputBox.addItem (names[i] + " + " + names[i + 1] + "  (stereo)", 1 + i);
+            for (int i = 0; i < names.size(); ++i)
+                inputBox.addItem (names[i] + "  (mono)", 200 + i);
+            inputBox.addSeparator();
+            inputBox.addItem ("Audio device and settings" + ell, 999);
+            const int count = active.countNumberOfSetBits(), first = active.findNextSetBit (0);
+            if (count == 2 && first % 2 == 0 && active[first + 1] && ! proc.flag ("inputMono", false)) inputBox.setSelectedId (1 + first, juce::dontSendNotification);
+            else if (count >= 1 && proc.flag ("inputMono", false)) inputBox.setSelectedId (200 + first, juce::dontSendNotification);
+            else if (count == 1) inputBox.setSelectedId (200 + first, juce::dontSendNotification);
+            inputBox.setTooltip ("The interface input your synth is plugged into. CL0N3 records only this input.");
+           #endif
+        }
+
+        void pickInput()
+        {
+           #if JucePlugin_Build_Standalone
+            const int id = inputBox.getSelectedId();
+            auto* holder = proc.isStandalone() ? juce::StandalonePluginHolder::getInstance() : nullptr;
+            if (holder == nullptr || id <= 0) return;
+            if (id == 999) { inputSig = {}; holder->showAudioSettingsDialog(); return; }
+            const bool mono = id >= 200;
+            const int first = mono ? id - 200 : id - 1;
+            auto setup = holder->deviceManager.getAudioDeviceSetup();
+            setup.useDefaultInputChannels = false;
+            setup.inputChannels.clear();
+            setup.inputChannels.setRange (first, mono ? 1 : 2, true);
+            const auto err = holder->deviceManager.setAudioDeviceSetup (setup, true);
+            proc.setFlag ("inputMono", mono);
+            proc.monoInput.store (mono);
+            holder->getMuteInputValue().setValue (false);
+            message = err.isNotEmpty() ? "Could not switch the input: " + err : juce::String();
+            inputSig = {};
+           #endif
         }
 
         void updateStatus (const Setup& s, const std::map<TakeKey, TakeStatus>& st)
@@ -763,7 +829,7 @@ namespace cl0n3
                 status1 = what;
                 const double left = (total - done) * (s.plan.holdSec + s.plan.releaseSec * 0.6 + s.plan.gapSec + 0.1);
                 status2 = "Take " + juce::String (juce::jmin (done + 1, total)) + " of " + juce::String (total) + dot + "about " + duration (left) + " left";
-                if (! proc.hasAudioInput()) { status2 = "No audio is coming in. Is the synth's output on this track's input (monitoring on)?"; statusColour = col::warn; }
+                if (! proc.hasAudioInput()) { status2 = noSignalHint(); statusColour = col::warn; }
                 if (ph != Recorder::Phase::noise) seenNoise = true;
                 return;
             }
@@ -793,14 +859,26 @@ namespace cl0n3
             else
                 status1 = "Pick the MIDI port and channel, check with TEST NOTE, then START.";
             status2 = message.isNotEmpty() ? message
-                                           : (proc.isStandalone() ? juce::String ("Audio input: Options > Audio/MIDI settings. Turn on the input your synth is plugged into.")
-                                                                  : juce::String ("CL0N3 records what comes into its track: put it on the track your synth is plugged into, monitoring on."));
+                                           : (proc.hasAudioInput() ? (proc.isStandalone() ? juce::String ("INPUT (left) picks the interface input your synth is plugged into.")
+                                                                                          : juce::String ("CL0N3 records what comes into its track: put it on the track your synth is plugged into, monitoring on."))
+                                                                   : noSignalHint());
+        }
+
+        juce::String noSignalHint() const
+        {
+            juce::String s = proc.isStandalone() ? "No audio is coming in. Pick the input your synth is on under INPUT (left), then press TEST NOTE."
+                                                 : "No audio is coming in. Set this track's input to your synth and turn monitoring on.";
+           #if JUCE_MAC
+            s << " On a Mac, also allow CL0N3 under System Settings > Privacy & Security > Microphone.";
+           #endif
+            return s;
         }
 
         Processor& proc;
         Editor& editor;
 
-        juce::ComboBox midiOut, stepBox, normBox;
+        juce::ComboBox midiOut, stepBox, normBox, inputBox;
+        juce::String inputSig;
         Stepper channel, bankMsb, bankLsb, program, lowNote, highNote, layers, minVel, rr, hold, release, gap, tail;
         swtd::KofiButton kofi;   /* above TEST NOTE, flush right, on the CHANNEL label's height */
         juce::TextButton testBtn { "Test note (C3)" }, rigBtn { "From BR41NROD" }, progBtn { "Program change" },

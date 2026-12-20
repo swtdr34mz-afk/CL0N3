@@ -84,6 +84,7 @@ namespace cl0n3
 
         // UI size kept in the project (and as the default for new windows, see Editor).
         double uiScale = 0.0;
+        std::atomic<bool> monoInput { false };   // the app records one interface input: copy it to both sides
 
     private:
         void timerCallback() override;

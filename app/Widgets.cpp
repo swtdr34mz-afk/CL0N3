@@ -366,6 +366,12 @@ namespace cl0n3::ui
         }
         g.setColour (border);
         g.drawRoundedRectangle (bar.reduced (0.5f), 3.0f, 1.0f);
+        if (noSignal)
+        {
+            g.setColour (warn);
+            g.setFont (label (11.0f));
+            g.drawText ("NO SIGNAL", bar, juce::Justification::centred);
+        }
 
         g.setFont (mono (11.5f));
         for (float db : { -60.0f, -48.0f, -36.0f, -24.0f, -12.0f, -6.0f, 0.0f })
