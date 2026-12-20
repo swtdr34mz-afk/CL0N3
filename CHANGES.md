@@ -1,6 +1,8 @@
 # CL0N3 changes
 
 ## Unreleased
+
+## 1.4
 - New: INPUT picks the interface input your synth is plugged into, right in the app (stereo pair or a single mono input, plus the audio device settings). As a plugin it shows that the track's input is used.
 - The input meter says NO SIGNAL when nothing comes in, and the hint below tells you where to look (on a Mac also the microphone permission).
 
