@@ -1,6 +1,8 @@
 # CL0N3 changes
 
 ## Unreleased
+
+## 1.5
 - Windows: the open window needs less CPU, at rest and while something moves. It looks the same as before. <!-- no-announce -->
 - Windows: dragging the window's corner only stretches the picture, and it is drawn sharp again the moment you stop. <!-- no-announce -->
 
