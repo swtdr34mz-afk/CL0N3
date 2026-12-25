@@ -31,7 +31,7 @@ namespace cl0n3
         std::unique_ptr<Content> content;
         std::unique_ptr<szoom::Driver> zoom;
 
-    swtd::SoftWindow softWindow{*this};          /* Windows: drawn in software (SwtdPicture.h) */
+        swtd::SoftWindow softWindow{*this};          /* Windows: drawn in software (SwtdPicture.h) */
         JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Editor)
     };
 }

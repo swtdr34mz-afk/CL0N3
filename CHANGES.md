@@ -1,8 +1,8 @@
 # CL0N3 changes
 
 ## Unreleased
-- Windows: the open window needs less CPU while knobs move, by automation or MIDI. It looks the same as before. <!-- no-announce -->
-- While you drag the window's corner the panel is only stretched, and drawn sharp again the moment you stop. <!-- no-announce -->
+- Windows: the open window needs less CPU, at rest and while something moves. It looks the same as before. <!-- no-announce -->
+- Windows: dragging the window's corner only stretches the picture, and it is drawn sharp again the moment you stop. <!-- no-announce -->
 
 ## 1.4
 - New: INPUT picks the interface input your synth is plugged into, right in the app (stereo pair or a single mono input, plus the audio device settings). As a plugin it shows that the track's input is used.
