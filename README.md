@@ -68,7 +68,7 @@ BR41NROD) while CL0N3 uses it.
 - **Linux:** unpack; VST3 to `~/.vst3`, LV2 to `~/.lv2`, or run the app `CL0N3`.
 - Or with one click in [P0RT4L](https://swtdr34mz-afk.github.io/#p0rt4l).
 
-Bugs and ideas: [Discord](https://discord.gg/38wPnGZb7) · Support: [Ko-fi](https://ko-fi.com/swtdr34mz) ·
+Bugs and ideas: [Discord](https://discord.gg/QEp8KqBcdG) · Support: [Ko-fi](https://ko-fi.com/swtdr34mz) ·
 More tools: [SWTD AUDIO](https://swtdr34mz-afk.github.io/SWTD.audio/)
 
 ## Build
