@@ -1,0 +1,15 @@
+name: fix the 1.5 post (one-off)
+on:
+  push:
+    branches: [fix-1.5-post]
+permissions: {}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    env:
+      WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_CL0N3 }}
+    steps:
+      - run: |
+          curl -fsS "$WEBHOOK/messages/1585936771508604928" | jq '{content: (.content | gsub(" *<!-- no-announce -->"; ""))}' > p.json
+          jq -r .content p.json | head -c 80
+          curl -fsS -o /dev/null -X PATCH -H "Content-Type: application/json" -d @p.json "$WEBHOOK/messages/1585936771508604928"
