@@ -275,8 +275,11 @@ jobs:
         if: env.WEBHOOK != ''
         shell: bash
         run: |
+          # lines marked <!-- no-announce --> stay out of the post, other marks are taken off; nothing left: no post
+          grep -v 'no-announce' new.txt | sed 's/ *<!--[^>]*-->//g' | sed '/^[[:space:]]*$/d' > post.txt || true
+          [ -s post.txt ] || { echo "nothing to announce"; exit 0; }
           MSG=$(printf '**CL0N3 %s is out** – your hardware synth as a sample instrument (SFZ, Decent Sampler, MPC, Digitakt).\n\n%s\n\n**Download:** https://github.com/%s/releases/tag/v%s' \
-                "$VERSION" "$(cat new.txt)" "$GITHUB_REPOSITORY" "$VERSION")
+                "$VERSION" "$(cat post.txt)" "$GITHUB_REPOSITORY" "$VERSION")
           MSG=$(printf '%s' "$MSG" | head -c 1990)
           jq -n --arg c "$MSG" '{content: $c, username: "CL0N3", allowed_mentions: {parse: []}}' > payload.json
           curl -fsS -H "Content-Type: application/json" -d @payload.json "$WEBHOOK"
